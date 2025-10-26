@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Dummy API App</title>
-  <link rel="stylesheet" href="style.css"> <!-- Link CSS -->
+  <meta charset="UTF-8">
+  <title>Dummy API Test</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Dummy API Data</h1>
-  <ul id="data-list"></ul>
+  <h1>API Response:</h1>
+  <p id="result"></p>
 
   <script>
-    fetch('/api/data')
-      .then(res => res.json())
+    // Call API immediately on page load
+    fetch("/api")
+      .then(res => res.text())
       .then(data => {
-        const list = document.getElementById('data-list');
-        data.forEach(item => {
-          const li = document.createElement('li');
-          li.textContent = `ID: ${item.id}, Name: ${item.name}, Department: ${item.department}`;
-          list.appendChild(li);
-        });
+        document.getElementById("result").textContent = data;
       })
-      .catch(err => console.error('Error fetching data:', err));
+      .catch(err => {
+        document.getElementById("result").textContent = "Error calling API";
+      });
   </script>
 </body>
 </html>
