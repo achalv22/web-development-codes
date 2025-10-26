@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dummy API App</title>
+  <link rel="stylesheet" href="style.css"> <!-- Link CSS -->
+</head>
+<body>
+  <h1>Dummy API Data</h1>
+  <ul id="data-list"></ul>
+
+  <script>
+    fetch('/api/data')
+      .then(res => res.json())
+      .then(data => {
+        const list = document.getElementById('data-list');
+        data.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = `ID: ${item.id}, Name: ${item.name}, Department: ${item.department}`;
+          list.appendChild(li);
+        });
+      })
+      .catch(err => console.error('Error fetching data:', err));
+  </script>
+</body>
+</html>
